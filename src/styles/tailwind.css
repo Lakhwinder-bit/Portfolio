@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@utility gradient-heading {
+  background-image: linear-gradient(100deg, #6595D6 0%, #91C5EE 55%, #B9E5F5 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+@utility gradient-subheading {
+  background-image: linear-gradient(100deg, #83B7E8 0%, #A6D5F0 55%, #C3EAF5 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
