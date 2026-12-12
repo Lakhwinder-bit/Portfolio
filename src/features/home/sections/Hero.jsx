@@ -1,5 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownToLine, Code2, Hand, MessageCircle } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Hand,
+  PhoneCall,
+} from "lucide-react";
 import Button from "../../../shared/components/ui/Button.jsx";
 import PageContainer from "../../../shared/components/layout/PageContainer.jsx";
 import { PROFILE } from "../../../shared/constants/profile.js";
@@ -9,7 +15,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[560px] w-full items-center overflow-hidden bg-[linear-gradient(112deg,#e8f6ff_0%,#cceeff_48%,#a8e3fb_100%)] sm:min-h-[620px]"
+      className="relative isolate flex min-h-[730px] w-full items-center overflow-hidden bg-[linear-gradient(112deg,#e8f6ff_0%,#cceeff_48%,#a8e3fb_100%)] sm:min-h-[700px]"
     >
       <div
         aria-hidden="true"
@@ -36,81 +42,69 @@ export default function Hero() {
           strokeWidth="2"
         />
       </svg>
-      <PageContainer className="relative flex min-h-[560px] w-full items-center justify-center sm:min-h-[620px]">
+      <PageContainer className="relative flex min-h-[560px] w-full items-center justify-center sm:min-h-[920px]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[32%] -translate-x-1/2 select-none whitespace-nowrap bg-gradient-to-b from-white/90 via-sky-300/65 to-sky-500/35 bg-clip-text text-[clamp(2.8rem,13vw,10rem)] font-black uppercase leading-none tracking-[-.075em] text-transparent drop-shadow-[0_5px_1px_rgba(255,255,255,.65)] [text-shadow:0_3px_0_rgba(255,255,255,.6),0_12px_28px_rgba(30,117,170,.2)] max-sm:top-[27%]"
+          className="pointer-events-none absolute left-1/2 top-[16%] -translate-x-1/2 select-none whitespace-nowrap bg-gradient-to-b from-white/90 via-sky-300/65 to-sky-500/35 bg-clip-text text-[clamp(2.8rem,13vw,10rem)] font-black uppercase leading-none tracking-[-.075em] text-transparent drop-shadow-[0_5px_1px_rgba(255,255,255,.65)] [text-shadow:0_3px_0_rgba(255,255,255,.6),0_12px_28px_rgba(30,117,170,.2)] max-sm:top-[27%]"
         >
           LAKHWINDER
         </div>
-   {/* Robot Positioning Wrapper */}
-<div
-  className="
-    pointer-events-none
-    absolute
-    left-1/2
-    top-[10%]
-    z-10
-    w-[clamp(120px,16vw,205px)]
-    -translate-x-1/2
-  "
->
-  {/* Robot Spring Animation */}
-  <motion.div
-    initial={reduceMotion ? false : { y: 0 }}
-    animate={
-      reduceMotion
-        ? { y: 0 }
-        : {
-            y: [0, -18, 0, 35, 0],
-          }
-    }
-    transition={
-      reduceMotion
-        ? { duration: 0 }
-        : {
-            y: {
-              duration: 3.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, 0.25, 0.5, 0.75, 1],
-            },
-          }
-    }
-  >
-    <img
-      src="/images/hero-robot.png"
-      alt="3D Robot"
-      draggable="false"
-      className="
-        block
-        h-auto
-        w-full
-        select-none
-        object-contain
-        drop-shadow-[0_22px_25px_rgba(28,119,165,.30)]
-      "
-    />
-  </motion.div>
-</div>
+        <div className="pointer-events-none absolute left-1/2 top-[10%] z-10 w-[clamp(120px,16vw,205px)] -translate-x-1/2">
+          <motion.div
+            initial={reduceMotion ? false : { y: 0 }}
+            animate={reduceMotion ? { y: 0 } : { y: [0, -18, 0, 35, 0] }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : {
+                    y: {
+                      duration: 3.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      times: [0, 0.25, 0.5, 0.75, 1],
+                    },
+                  }
+            }
+          >
+            <img
+              src="/images/hero-robot.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className="block h-auto w-full select-none object-contain drop-shadow-[0_22px_25px_rgba(28,119,165,.30)]"
+            />
+          </motion.div>
+        </div>
         <motion.div
-          className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center pt-40 text-center sm:pt-48"
+          className="relative z-20 mx-auto flex w-full max-w-3xl flex-col items-center px-1 pt-56 text-center sm:pt-52"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.65 }}
         >
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/55 px-4 py-2 text-[10px] font-extrabold tracking-wide text-sky-800 shadow-md shadow-sky-500/10 backdrop-blur-xl sm:text-xs">
-            <Hand size={14} /> Hello, I'm
-          </p>
-          <p className="mt-3 font-mono text-[clamp(.58rem,1.35vw,.9rem)] font-bold uppercase tracking-[.2em] text-sky-950/80 sm:tracking-[.32em] ">
-            UI/UX Designer, Web &amp; Mobile App Developer
-          </p>
-          <p className="mt-3 max-w-[650px] text-xs leading-6 text-slate-700/85 sm:text-sm sm:leading-7">
-            I build modern, responsive and user-friendly web applications with a
-            passion for great design and clean code.
-          </p>
-          <div className="mt-5 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-6">
+    
+          <h1 className="gradient-heading sm:-mt-20 text-[clamp(1.9rem,5.5vw,3rem)] font-extrabold leading-[1.06] tracking-[-.065em] drop-shadow-[0_4px_12px_rgba(52,132,190,.18)]">
+            Building Digital Experiences That Make an Impact.
+          </h1>
+  
+ 
+  
+          <div className="mt-5 flex w-full flex-wrap items-center justify-center gap-3  sm:mt-6">
             <Button
+              href="#projects"
+              variant="glass"
+              icon={<ArrowUpRight size={16} className="text-blue-700" />}
+            >
+              My Work
+            </Button>
+        
+<Button
+  variant="glass"
+  href="tel:+916283058126"
+  icon={<PhoneCall size={14} className="text-sky-700" />}
+>
+  Let's Connect
+</Button>
+              <Button
               href={PROFILE.resume}
               variant="glass"
               download
@@ -118,23 +112,8 @@ export default function Hero() {
             >
               Download Resume
             </Button>
-            <Button
-              href={PROFILE.whatsapp}
-              variant="glass"
-              target="_blank"
-              rel="noreferrer"
-              icon={<MessageCircle size={16} className="text-emerald-600" />}
-            >
-              WhatsApp
-            </Button>
-            <Button
-              href="#projects"
-              variant="glass"
-              icon={<Code2 size={16} className="text-blue-700" />}
-            >
-              View Projects
-            </Button>
           </div>
+ 
         </motion.div>
       </PageContainer>
     </section>

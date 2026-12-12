@@ -15,7 +15,7 @@ export default function SkillCard({ group, index = 0 }) {
   const Icon = icons[index % icons.length];
   return <article className={`relative isolate flex min-h-[260px] flex-col overflow-hidden rounded-[30px] border-2 border-white/95 bg-gradient-to-br p-6 shadow-xl ring-1 ring-white/50 backdrop-blur-2xl transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${themes[group.theme]}`}>
     <span className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-white/35 via-transparent to-white/10" />
-    <div className="flex items-center justify-between gap-3 border-b border-slate-900/10 pb-4"><div className="flex items-center gap-2.5"><Icon size={19} /><h3 className="text-sm font-black uppercase tracking-wide">{group.title}</h3></div><span className="rounded-full border border-white/90 bg-white/80 px-3 py-1.5 text-[10px] font-black shadow-sm">{group.skills.length} Skills</span></div>
+    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-900/10 pb-4"><div className="flex min-w-0 flex-1 items-center gap-2.5"><Icon size={19} className="shrink-0" /><h3 className="min-w-0 break-words text-xs font-black uppercase tracking-wide sm:text-sm">{group.title}</h3></div><span className="shrink-0 rounded-full border border-white/90 bg-white/80 px-3 py-1.5 text-[10px] font-black shadow-sm">{group.skills.length} Skills</span></div>
     <TagList items={group.skills} className="mt-auto gap-2.5 pt-6 [&_span]:border-white [&_span]:bg-white/75 [&_span]:px-3 [&_span]:py-2 [&_span]:text-slate-900" />
   </article>;
 }
