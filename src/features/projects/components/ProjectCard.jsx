@@ -53,7 +53,7 @@ export default function ProjectCard({ project }) {
           >
             Live demo
           </Button>
-          <Button
+          {project.code && <Button
             href={project.code}
             variant="text"
             target="_blank"
@@ -61,7 +61,7 @@ export default function ProjectCard({ project }) {
             icon={<Github size={15} />}
           >
             Source code
-          </Button>
+          </Button>}
         </div>
       </div>
     </motion.article>
